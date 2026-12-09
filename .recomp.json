@@ -1,0 +1,39 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "BLACK",
+  "system": "Xbox",
+  "type": "recomp",
+  "original": {
+    "file": "default.xbe",
+    "sha256": "df2739c372d254a90aeeccf5971d12097f22d89fbb90db021fda96dd4deb68f6"
+  },
+  "project": "BLACK: Recompiled",
+  "status": "in-progress",
+  "started": "2026-12-07",
+  "targets": [
+    "Linux"
+  ],
+  "toolchain": "AntBox",
+  "approach": "The game's x86 code recompiled to C with AntBox; native kernel replacement; the graphics chip's commands drawn with Vulkan; the translation is made on the player's computer from their own default.xbe",
+  "maintainers": [
+    {
+      "name": "AntAir267",
+      "link": "https://github.com/AntAir267"
+    }
+  ],
+  "help": [
+    "Playing it and reporting bugs",
+    "Testing on other graphics cards"
+  ],
+  "notes": "Early, not playable yet. Scripted test runs boot it, play the menus and opening movies, start a new game and load Mission 1, which draws in first person; nobody has played it with a controller. Run so far on an AMD integrated GPU and an NVIDIA RTX 4070, on Linux. Needs your own copy of the game.",
+  "links": [
+    {
+      "label": "Toolkit (AntBox)",
+      "url": "https://github.com/AntAir267/antbox"
+    },
+    {
+      "label": "Earlier Windows recomp (portingpete)",
+      "url": "https://github.com/portingpete/Black-2006-Recomp"
+    }
+  ]
+}
