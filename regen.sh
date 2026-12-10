@@ -10,8 +10,8 @@
 #   xbe_parser    section layout -> build/xr/analysis.json
 #   disasm        every code section (never --text-only: the XDK sections,
 #                 BINK, XNET... need function boundaries too)
-#   xdk names     the toolkit's XDK name list, by signature
-#   func_id       library-function identification (CRT, XDK)
+#   func_id       library-function identification (CRT, and the XDK by AntBox's
+#                 signature tables and its RenderWare catalogue, medium confidence)
 #   abi_analysis  calling convention / params / return type
 #   recomp        emits the C into src/game/recomp/gen (gitignored)
 #
@@ -57,10 +57,6 @@ if [[ "${1:-}" == "--disasm" || ! -f "$OUT/disasm/functions.json" ]]; then
         -o "$OUT/disasm" -v) > "$OUT/disasm.log" 2>&1 || { tail -20 "$OUT/disasm.log"; exit 1; }
     tr '\r' '\n' < "$OUT/disasm.log" | grep -E "Total functions|Reachable|Seeded" || true
 
-    echo "==> xdk names"
-    (cd "$RECOMP" && "$PY" tools/ghidra_naming/merge_names.py --apply \
-        --names-json     tools/ghidra_naming/xdk_names.json \
-        --functions-json "$OUT/disasm/functions.json") | tail -1
 fi
 
 echo "==> func_id"
@@ -68,6 +64,7 @@ echo "==> func_id"
     --functions "$OUT/disasm/functions.json" \
     --strings   "$OUT/disasm/strings.json" \
     --xrefs     "$OUT/disasm/xrefs.json" \
+    --xdk-sigs --rw-sigs --xdk-min-confidence medium \
     -o "$OUT/func_id") > "$OUT/func_id.log" 2>&1 || { tail -20 "$OUT/func_id.log"; exit 1; }
 tail -1 "$OUT/func_id.log"
 
