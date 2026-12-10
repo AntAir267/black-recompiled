@@ -2,9 +2,5 @@
  {
   "start": "0x0011B890",
   "note": "Indirect-call target the disassembler missed [from upstream Black's scripts/icall_seed_functions.json, found there at run time by icall feedback; not yet checked against AntBox's detector]"
- },
- {
-  "start": "0x001D6EF0",
-  "note": "Callback passed as an argument: push 0x1D6EF0 at 0x1EDF4A (in FUN_001EDC90), during Level_00's load. Follows ret 0x10 with no padding; not in AntBox's or Ghidra's function list [verified: XBE bytes; reached as an unresolved call in a test run]. Drop once AntBox harvests code addresses from instruction immediates."
  }
 ]
