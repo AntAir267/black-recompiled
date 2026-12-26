@@ -25,7 +25,7 @@
     "Playing it and reporting bugs",
     "Testing on other graphics cards"
   ],
-  "notes": "Early, not playable yet. Scripted test runs boot it, play the menus and opening movies, start a new game and load Mission 1, which draws in first person; nobody has played it with a controller. Run so far on an AMD integrated GPU and an NVIDIA RTX 4070, on Linux. Needs your own copy of the game.",
+  "notes": "Early, not playable yet. Scripted test runs boot it, play the menus and opening movies, start a new game and load Mission 1, which draws in first person; nobody has played it with a controller. Run so far on NVIDIA and AMD graphics and a Steam Deck, on Linux. An early alpha download for Linux (0.1.0-alpha) sets it up from your own copy, for testing rather than playing.",
   "links": [
     {
       "label": "Toolkit (AntBox)",

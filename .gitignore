@@ -30,3 +30,5 @@ __pycache__/
 
 # A toolkit checkout placed here for a test build
 /third_party/
+/bin-spin-a/
+/bin-spin-b/

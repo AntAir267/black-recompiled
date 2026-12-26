@@ -9,6 +9,7 @@ file(GLOB RECOMP_GEN_SOURCES CONFIGURE_DEPENDS "${BLACK_GEN_DIR}/*.c")
 
 add_executable(black
     main.c
+    options_page.c
     recomp/recomp_manual.c
     recomp/recomp_hooks.c
     ${RECOMP_GEN_SOURCES}

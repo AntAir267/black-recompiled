@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Drawn for this project: a single round in the dark, lit from behind. No game art. -->
+<defs>
+<radialGradient id="glow" cx=".5" cy=".46" r=".62"><stop offset="0" stop-color="#ffb04a"/><stop offset=".28" stop-color="#d4551c"/><stop offset=".62" stop-color="#3b140b"/><stop offset="1" stop-color="#0b0a0c"/></radialGradient>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#5a3a12"/><stop offset=".22" stop-color="#c98f35"/><stop offset=".38" stop-color="#ffe39a"/><stop offset=".62" stop-color="#b67a26"/><stop offset="1" stop-color="#3f270b"/></linearGradient>
+<linearGradient id="copper" x1="0" x2="1"><stop offset="0" stop-color="#4a1f10"/><stop offset=".3" stop-color="#c9683a"/><stop offset=".42" stop-color="#ffc39a"/><stop offset=".7" stop-color="#96431f"/><stop offset="1" stop-color="#34140a"/></linearGradient>
+<clipPath id="r"><rect x="8" y="8" width="496" height="496" rx="92"/></clipPath>
+</defs>
+<g clip-path="url(#r)">
+<rect width="512" height="512" fill="url(#glow)"/>
+<g stroke="#ffcf7d" stroke-linecap="round" opacity=".75"><path stroke-width="7" d="M92 150l44 30M420 150l-44 30M70 262h50M442 262h-50M110 372l38-24M402 372l-38-24"/><path stroke-width="4" d="M150 84l20 38M362 84l-20 38M60 206l34 10M452 206l-34 10"/></g>
+<g stroke="#0b0a0c" stroke-width="12" stroke-linejoin="round">
+<path d="M206 196 C206 128 232 78 256 54 C280 78 306 128 306 196Z" fill="url(#copper)"/>
+<path d="M206 192h100v26l20 34v168H186V252l20-34z" fill="url(#brass)"/>
+<path d="M194 418h124v18H194z" fill="#2b1a08"/>
+<path d="M180 434h152v28H180z" fill="url(#brass)"/>
+</g>
+</g>
+<rect x="14" y="14" width="484" height="484" rx="86" fill="none" stroke="#0b0a0c" stroke-width="12"/>
+</svg>

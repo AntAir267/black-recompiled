@@ -62,6 +62,10 @@
 #include "platform/recomp_exe_dir.h"
 #endif
 #include "platform/recomp_restart.h"   /* recomp_restart_init */
+/* The overlay's settings (Back + Start, F1), kept in settings.toml beside the saves. */
+#if defined(XBOXRECOMP_HAVE_OVERLAY)
+#include "xbox_settings.h"
+#endif
 
 /* RECOMP_TLS is required: the runtime defines the guest registers
  * thread-local, and a plain extern resolves to the TLS template rather than
@@ -308,6 +312,9 @@ void xbox_InputSetPlayers(int players);         /* input_map.h */
 static void env_default(const char *name, const char *value)
 {
     setenv(name, value, 0);
+#if defined(XBOXRECOMP_HAVE_OVERLAY)
+    xbox_SettingsGameDefault(name, value);      /* what Reset goes back to */
+#endif
 }
 
 /* What this title needs from the runtime: what MA2 needed (same XDK),
@@ -394,12 +401,22 @@ int main(int argc, char **argv)
     }
     snprintf(s_xbe_path, sizeof s_xbe_path, "%s/default.xbe", s_game_dir);
 
+#if defined(XBOXRECOMP_HAVE_OVERLAY)
+    /* Before the defaults: the environment wins over the player's saved
+     * settings (settings.toml beside the saves), and those over the defaults. */
+    xbox_SettingsHide(XS_ONLINE_MODE);      /* single-player only: no online rows */
+    xbox_SettingsHide(XS_ONLINE_REACTIONS);
+    xbox_SettingsInitAt(s_save_dir);
+#endif
     runtime_defaults();
 #if defined(BLACK_HAVE_ENHANCE)
     /* After the defaults (the environment wins over the file, the file over
      * the stock values), before anything starts the guest or a backend. */
     xbox_enhance_init(recomp_exe_dir(), NULL);
     enhance_cfg_report_unused();
+#endif
+#if defined(XBOXRECOMP_HAVE_OVERLAY)
+    xbox_SettingsFinish();      /* after the last default */
 #endif
 
     /* With RECOMP_FB_WINDOW set this opens the framebuffer window on the

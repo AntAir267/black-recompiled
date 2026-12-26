@@ -12,7 +12,10 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 add_compile_definitions(WIN32_LEAN_AND_MEAN NOMINMAX)
 
-set(XBOXRECOMP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../antbox-pinned-bf2496bf"
+# The pinned copy ANTBOX_PIN names (release-move bumps only that file).
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/ANTBOX_PIN" ANTBOX_PIN_FULL LIMIT_COUNT 1)
+string(SUBSTRING "${ANTBOX_PIN_FULL}" 0 8 ANTBOX_PIN_SHORT)
+set(XBOXRECOMP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../antbox-pinned-${ANTBOX_PIN_SHORT}"
     CACHE PATH "Path to the xboxrecomp toolkit")
 
 # Off Windows the kernel links OpenSSL::Crypto but finds it in its own

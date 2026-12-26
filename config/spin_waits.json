@@ -1,0 +1,7 @@
+{
+  "auto": false,
+  "sites": [
+    {"va": "0x0026D0E0", "note": "D3D's kick (sub_0026D0C0, called by CDevice_KickOff 0x0026CF10 and three others): sets 0x100410 bit 16 and spins until the GPU side clears it; the runtime's ack wakes it (kick_cleared). The same instructions as DS2's 0x0012FAB0 and TD2002's 0x000EDAB0. The only such loop in default.xbe [verified: byte search]"}
+  ],
+  "exclude": []
+}

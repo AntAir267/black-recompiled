@@ -4,14 +4,15 @@
  * first. Found by the lifter's --exclude-manual scan of this file (regen.sh),
  * so a change to the set of wrapped functions needs a regeneration.
  *
- * Everything here is for bring-up: without its variable each hook only calls
- * the game's own code.
+ * The added menu pages (options_page.c) hang on some of them; the rest are for
+ * bring-up, and without their variable only call the game's own code.
  */
 
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "recomp_types.h"
+#include "options_page.h"
 
 /* ── ReadFile, 0x0002419A (XAPILIB; stdcall: handle, buffer, bytes,
  * &bytes read, overlapped) [Ghidra's name].
@@ -45,4 +46,55 @@ void sub_0002419A(void)
         }
         fprintf(stderr, "\n");
     }
+}
+
+
+/* ── The port's settings on the game's options screens (options_page.c). ── */
+
+/* The menu input: eax -> this frame's input [verified: 0x00118A80]. */
+extern void sub_00118B70_gen(void);
+void sub_00118B70(void)
+{
+    const uint32_t id = g_eax;
+
+    sub_00118B70_gen();
+    black_page_input(id);
+}
+
+/* The front end's update (cdecl: the manager, [0x2D199C]). */
+extern void sub_00124330_gen(void);
+void sub_00124330(void)
+{
+    const uint32_t ui = MEM32(g_esp + 4);
+
+    sub_00124330_gen();
+    black_page_update(ui);
+}
+
+/* A text field's update before it is drawn ([esp+4] the field), and the
+ * game's text maker it calls, which draws what the field's variable's NAME
+ * (+0x54 of its argument) stands for: "$KEY", "&KEY", or what follows a "_"
+ * as written [verified: decompiles of 0x00102D90 and 0x001184D0]. */
+extern void sub_00102D90_gen(void);
+extern void sub_00118A20_gen(void);
+static uint32_t s_words_now;
+
+void sub_00102D90(void)
+{
+    const uint32_t was = s_words_now;
+
+    s_words_now = black_page_words(MEM32(g_esp + 4));
+    sub_00102D90_gen();
+    s_words_now = was;
+}
+
+void sub_00118A20(void)
+{
+    const uint32_t d = MEM32(g_esp + 4), name = MEM32(d + 0x54);
+
+    if (s_words_now)
+        MEM32(d + 0x54) = s_words_now;
+    sub_00118A20_gen();
+    if (s_words_now)
+        MEM32(d + 0x54) = name;
 }
